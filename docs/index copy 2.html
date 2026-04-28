@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRCR - BRAQUAGE FISCAL : ACCUEIL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Marianne:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-white: #ffffff;
+            --bg-light: #f1f5f9;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --blue-france: #000091;
+            --red-marianne: #e1000f;
+            --border-color: #e2e8f0;
+        }
+        
+        * { box-sizing: border-box; }
+        
+        body {
+            font-family: 'Marianne', 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* NAVIGATION MULTI-PAGES - WHITE THEME */
+        nav {
+            background-color: var(--bg-white);
+            border-bottom: 4px solid var(--blue-france);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        nav .brand {
+            font-weight: 700;
+            color: var(--blue-france);
+            font-size: 1.2rem;
+            border-left: 4px solid var(--red-marianne);
+            padding-left: 10px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+        }
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        nav a:hover, nav a.active {
+            color: var(--blue-france);
+        }
+
+        /* CONTENU PRINCIPAL */
+        main {
+            flex: 1;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: var(--bg-white);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+        }
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 4rem;
+            margin: 0 0 1rem 0;
+            color: var(--blue-france);
+        }
+        .hero h1 span { color: var(--red-marianne); }
+        .hero p { font-size: 1.2rem; color: var(--text-muted); }
+
+        .json-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .chapter-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border-color: var(--blue-france);
+        }
+        .chapter-card h3 { color: var(--blue-france); margin-top: 0; font-family: 'Poppins'; }
+
+        /* MODALE CHATBOT (AGI SOUVERAINE) - WHITE THEME */
+        .fab-chatbot {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--blue-france);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 65px;
+            height: 65px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 10px 15px rgba(0, 0, 145, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            transition: transform 0.2s;
+        }
+        .fab-chatbot:hover { transform: scale(1.05); }
+
+        .chatbot-modal {
+            display: none;
+            position: fixed;
+            bottom: 6rem;
+            right: 2rem;
+            width: 400px;
+            height: 500px;
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            flex-direction: column;
+            z-index: 100;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+        .chatbot-header {
+            background: var(--blue-france);
+            color: white;
+            padding: 15px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+        }
+        .chatbot-header span { cursor: pointer; }
+        .chatbot-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            font-size: 0.95rem;
+            background: #f8fafc;
+        }
+        .msg-agi { 
+            background: var(--bg-white); 
+            color: var(--text-dark); 
+            padding: 12px; 
+            border-radius: 8px 8px 8px 0;
+            border: 1px solid var(--border-color);
+            align-self: flex-start;
+            max-width: 85%;
+        }
+        .msg-user { 
+            background: var(--blue-france); 
+            color: white; 
+            padding: 12px; 
+            border-radius: 8px 8px 0 8px; 
+            align-self: flex-end;
+            max-width: 85%;
+        }
+        
+        .chatbot-input {
+            display: flex;
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-white);
+            padding: 10px;
+        }
+        .chatbot-input input {
+            flex: 1;
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-dark);
+            padding: 12px;
+            font-family: inherit;
+        }
+        .chatbot-input button {
+            background: var(--red-marianne);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 20px;
+            margin-left: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="brand">PRCR // ADMINISTRATION CVNU</div>
+    <ul>
+        <li><a href="index.html" class="active">/home</a></li>
+        <li><a href="chapitres.html">/chapitres</a></li>
+        <li><a href="portail_braquage_fiscal.html">/portail_cvnu</a></li>
+    </ul>
+</nav>
+
+<main>
+    <section class="hero">
+        <h1>BRAQUAGE <span style="color:var(--red-marianne);">FISCAL</span></h1>
+        <p>Opération de Redistribution Circulaire & Régulation du RUP</p>
+        <div style="margin-top: 20px; display: inline-block; background: var(--bg-light); padding: 10px 20px; border-radius: 20px; font-weight: 700; color: var(--blue-france);">
+            [ JURIDICTION BAVENT | LEVEL 10 ]
+        </div>
+    </section>
+
+    <section>
+        <h2 style="color: var(--blue-france); border-bottom: 2px solid var(--red-marianne); padding-bottom: 10px; margin-bottom: 30px;">Architecture Scénaristique</h2>
+        <div class="json-grid" id="chapters-container">
+            <!-- Dynamically populated via JS -->
+        </div>
+    </section>
+</main>
+
+<button class="fab-chatbot" onclick="toggleChatbot()">💬</button>
+
+<div class="chatbot-modal" id="chatbotModal">
+    <div class="chatbot-header">
+        <div>AGI_SOV (CORE_SYSTEM_CVNU.js)</div>
+        <span onclick="toggleChatbot()">[FERMER]</span>
+    </div>
+    <div class="chatbot-messages" id="chatMessages">
+        <div class="msg-agi">Init_Sequence... Juridiction Bavent.</div>
+        <div class="msg-agi">Je suis l'Unité d'Administration Souveraine. Entrez une commande (/cvnu, /audit, /bp).</div>
+    </div>
+    <div class="chatbot-input">
+        <input type="text" id="chatInput" placeholder="Saisir la commande..." onkeypress="handleEnter(event)">
+        <button onclick="sendMessage()">EXEC</button>
+    </div>
+</div>
+
+<script>
+    const chaptersData = [
+        { id: 1, title: "L'Origine du Flux", focus: "Infiltration EuropaFi" },
+        { id: 2, title: "L'Algorithmie de la Colère", focus: "Mining UTMi" },
+        { id: 3, title: "Les Temples de la Consommation", focus: "Détournement TVA" }
+    ];
+
+    const container = document.getElementById('chapters-container');
+    chaptersData.forEach(chap => {
+        const div = document.createElement('div');
+        div.className = 'chapter-card';
+        div.innerHTML = `
+            <h3>CHAPITRE ${chap.id}</h3>
+            <strong style="font-size: 1.2rem;">${chap.title}</strong>
+            <p style="color: var(--text-muted); margin-top: 10px;">Focus: ${chap.focus}</p>
+        `;
+        container.appendChild(div);
+    });
+
+    const modal = document.getElementById('chatbotModal');
+    const input = document.getElementById('chatInput');
+    const messages = document.getElementById('chatMessages');
+
+    function toggleChatbot() {
+        modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+        if (modal.style.display === 'flex') input.focus();
+    }
+
+    function handleEnter(e) {
+        if (e.key === 'Enter') sendMessage();
+    }
+
+    function sendMessage() {
+        const text = input.value.trim();
+        if (!text) return;
+
+        messages.innerHTML += `<div class="msg-user">${text}</div>`;
+        input.value = '';
+        messages.scrollTop = messages.scrollHeight;
+
+        setTimeout(() => {
+            let response = "Requête indexée. Calcul en cours...";
+            if (text === '/cvnu') response = "LEVEL: 10 | RUP: 7500 EUR | JURIDICTION: BAVENT";
+            if (text === '/audit') response = "TAXE IA: 6.8%. Redistribution optimisée via contrat TVA_RIB.";
+            
+            messages.innerHTML += `<div class="msg-agi">${response}</div>`;
+            messages.scrollTop = messages.scrollHeight;
+        }, 800);
+    }
+</script>
+
+</body>
+</html>

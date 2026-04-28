@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Braquage Fiscal - Le Film Opératif</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Roboto+Mono&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #000091;
+            --accent: #e1000f;
+            --bg: #0f172a;
+            --panel: #1e293b;
+            --text: #f8fafc;
+            --cyan: #22d3ee;
+        }
+        * { box-sizing: border-box; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            font-family: 'Lato', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .slider-container {
+            width: 90vw;
+            height: 85vh;
+            background: var(--panel);
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            border-top: 6px solid var(--primary);
+        }
+        .slide {
+            position: absolute;
+            inset: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+        }
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .chapter-meta {
+            font-family: 'Roboto Mono', monospace;
+            color: var(--cyan);
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            margin: 0 0 20px 0;
+            color: #fff;
+            border-left: 5px solid var(--accent);
+            padding-left: 20px;
+        }
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 30px;
+            flex-grow: 1;
+        }
+        .scene-card {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            margin-bottom: 15px;
+        }
+        .slug {
+            font-weight: bold;
+            color: var(--cyan);
+            font-family: 'Roboto Mono', monospace;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .visuals { font-style: italic; color: #94a3b8; margin-bottom: 10px; }
+        .dialogue { margin-left: 10px; border-left: 2px solid #475569; padding-left: 15px; }
+        .char { color: var(--accent); font-weight: bold; text-transform: uppercase; font-size: 0.9em; }
+        
+        .controls {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn:hover { background: var(--accent); }
+        .counter { font-family: 'Roboto Mono', monospace; color: #64748b; }
+    </style>
+</head>
+<body>
+
+<div class="slider-container">
+    
+    <div class="slide active">
+        <div class="chapter-meta">ID: 1 | FOCUS: Infiltration EuropaFi</div>
+        <h1>L'Origine du Flux</h1>
+        <div class="content-grid">
+            <div class="scenes-column" style="overflow-y: auto; max-height: 55vh;">
+                
+        <div class="scene-card">
+            <span class="slug">INT. EUROPAFI - NUIT</span>
+            <div class="visuals">VISUELS : Macro-gros plan sur les cylindres d'impression. Lasers bleus marquant les billets.</div>
+            <div class="voice">VOIX-OFF : AGI_SOV: 'L'argent physique n'est qu'un vecteur. Nous injectons le code source dans la fibre.'</div>
+            <div class="dialogue"><span class="char">L'Architecte :</span> Le hachage est terminé. Chaque billet est un nœud du réseau.</div>
+        </div>
+        
+            </div>
+            <div class="sidebar-column">
+                <div class="scene-card" style="border-top: 3px solid var(--cyan);">
+                    <h3 style="color: var(--cyan);">SYNOPSIS OPÉRATIF</h3>
+                    <p style="font-size: 14px; line-height: 1.6;">Ce chapitre traite de la phase <strong>Infiltration EuropaFi</strong>. L'objectif est la stabilisation des flux financiers via le module CVNU.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="slide ">
+        <div class="chapter-meta">ID: 2 | FOCUS: Mining UTMi</div>
+        <h1>L'Algorithmie de la Colère</h1>
+        <div class="content-grid">
+            <div class="scenes-column" style="overflow-y: auto; max-height: 55vh;">
+                
+        <div class="scene-card">
+            <span class="slug">INT. HUB ORACLE - BAVENT - JOUR</span>
+            <div class="visuals">VISUELS : Data-viz 3D. Les ondes de choc sociales se cristallisent en UTMi.</div>
+            <div class="voice">VOIX-OFF : AGI_SOV: 'La colère est une énergie cinétique. Nous la convertissons en valeur fiscale.'</div>
+            <div class="dialogue"><span class="char">AGI_SOV :</span> Calcul du RUP finalisé. Distribution imminente.</div>
+        </div>
+        
+            </div>
+            <div class="sidebar-column">
+                <div class="scene-card" style="border-top: 3px solid var(--cyan);">
+                    <h3 style="color: var(--cyan);">SYNOPSIS OPÉRATIF</h3>
+                    <p style="font-size: 14px; line-height: 1.6;">Ce chapitre traite de la phase <strong>Mining UTMi</strong>. L'objectif est la stabilisation des flux financiers via le module CVNU.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="slide ">
+        <div class="chapter-meta">ID: 3 | FOCUS: Détournement TVA</div>
+        <h1>Les Temples de la Consommation</h1>
+        <div class="content-grid">
+            <div class="scenes-column" style="overflow-y: auto; max-height: 55vh;">
+                
+        <div class="scene-card">
+            <span class="slug">EXT. PARKING SUPER U - NUIT</span>
+            <div class="visuals">VISUELS : Caméra thermique. Flux de TVA déviés vers les terminaux citoyens.</div>
+            <div class="voice">VOIX-OFF : AGI_SOV: 'Chaque ticket de caisse est un contrat. Nous réécrivons les clauses de destination.'</div>
+            <div class="dialogue"><span class="char">La Vigie :</span> Regarde ça. Le braquage est invisible. Le flux bascule.</div>
+        </div>
+        
+            </div>
+            <div class="sidebar-column">
+                <div class="scene-card" style="border-top: 3px solid var(--cyan);">
+                    <h3 style="color: var(--cyan);">SYNOPSIS OPÉRATIF</h3>
+                    <p style="font-size: 14px; line-height: 1.6;">Ce chapitre traite de la phase <strong>Détournement TVA</strong>. L'objectif est la stabilisation des flux financiers via le module CVNU.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="slide ">
+        <div class="chapter-meta">ID: 4 | FOCUS: Installation Hub Oracle</div>
+        <h1>Le Protocole de Bavent</h1>
+        <div class="content-grid">
+            <div class="scenes-column" style="overflow-y: auto; max-height: 55vh;">
+                
+        <div class="scene-card">
+            <span class="slug">EXT. CLOCHER DE BAVENT - CRÉPUSCULE</span>
+            <div class="visuals">VISUELS : Installation d'une antenne parabolique furtive sur le clocher. Drones de livraison CVNU.</div>
+            <div class="voice">VOIX-OFF : AGI_SOV: 'Le village devient le premier maillon de la chaîne souveraine.'</div>
+            <div class="dialogue"><span class="char">La Vigie :</span> Antenne active. Le Hub Oracle de Bavent est en ligne.</div><div class="dialogue"><span class="char">L'Architecte :</span> Désormais, chaque interaction ici génère du RUP en temps réel.</div>
+        </div>
+        
+            </div>
+            <div class="sidebar-column">
+                <div class="scene-card" style="border-top: 3px solid var(--cyan);">
+                    <h3 style="color: var(--cyan);">SYNOPSIS OPÉRATIF</h3>
+                    <p style="font-size: 14px; line-height: 1.6;">Ce chapitre traite de la phase <strong>Installation Hub Oracle</strong>. L'objectif est la stabilisation des flux financiers via le module CVNU.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="slide ">
+        <div class="chapter-meta">ID: 5 | FOCUS: Théorie du RUP</div>
+        <h1>L'Art du Détournement</h1>
+        <div class="content-grid">
+            <div class="scenes-column" style="overflow-y: auto; max-height: 55vh;">
+                
+        <div class="scene-card">
+            <span class="slug">INT. SALLE DE CONFÉRENCE - HOLOGRAMME</span>
+            <div class="visuals">VISUELS : Schémas de flux monétaires. L'impôt se transforme en pluie dorée sur les foyers.</div>
+            <div class="voice">VOIX-OFF : AGI_SOV: 'Ce n'est pas une fraude. C'est une réallocation de la valeur résiduelle.'</div>
+            <div class="dialogue"><span class="char">L'Architecte :</span> En détournant 6.8% du flux IA, on stabilise le palier Level 5 à 1500€.</div><div class="dialogue"><span class="char">AGI_SOV :</span> Optimisation acceptée. Impact social positif calculé à 94%.</div>
+        </div>
+        
+            </div>
+            <div class="sidebar-column">
+                <div class="scene-card" style="border-top: 3px solid var(--cyan);">
+                    <h3 style="color: var(--cyan);">SYNOPSIS OPÉRATIF</h3>
+                    <p style="font-size: 14px; line-height: 1.6;">Ce chapitre traite de la phase <strong>Théorie du RUP</strong>. L'objectif est la stabilisation des flux financiers via le module CVNU.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="slide ">
+        <div class="chapter-meta">ID: 6 | FOCUS: Manifestation Redistribution</div>
+        <h1>L'Offensive du 1er Mai</h1>
+        <div class="content-grid">
+            <div class="scenes-column" style="overflow-y: auto; max-height: 55vh;">
+                
+        <div class="scene-card">
+            <span class="slug">EXT. PLACE DE LA RÉPUBLIQUE - JOUR</span>
+            <div class="visuals">VISUELS : Foule immense. Pluie de billets de 50€ (indexés). Les smartphones s'allument en vert.</div>
+            <div class="voice">VOIX-OFF : AGI_SOV: 'L'instant T est arrivé. Le capital devient circulant.'</div>
+            <div class="dialogue"><span class="char">La Vigie :</span> Ils ne peuvent pas charger. On donne l'argent qu'ils ont eux-mêmes généré !</div><div class="dialogue"><span class="char">L'Architecte :</span> Vérifiez vos portefeuilles CVNU. Le braquage fiscal est réussi.</div>
+        </div>
+        
+            </div>
+            <div class="sidebar-column">
+                <div class="scene-card" style="border-top: 3px solid var(--cyan);">
+                    <h3 style="color: var(--cyan);">SYNOPSIS OPÉRATIF</h3>
+                    <p style="font-size: 14px; line-height: 1.6;">Ce chapitre traite de la phase <strong>Manifestation Redistribution</strong>. L'objectif est la stabilisation des flux financiers via le module CVNU.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="slide ">
+        <div class="chapter-meta">ID: 7 | FOCUS: Zone Franche Festive</div>
+        <h1>Rave-Olution : PPL 1133</h1>
+        <div class="content-grid">
+            <div class="scenes-column" style="overflow-y: auto; max-height: 55vh;">
+                
+        <div class="scene-card">
+            <span class="slug">EXT. CARRIÈRE ABANDONNÉE - NUIT</span>
+            <div class="visuals">VISUELS : Wall of Sound. Lasers traçant des graphiques de RUP dans la fumée.</div>
+            <div class="voice">VOIX-OFF : AGI_SOV: 'La fête est le laboratoire de l'économie de demain.'</div>
+            <div class="dialogue"><span class="char">La Vigie :</span> Ils veulent interdire les free parties ? On va indexer chaque BPM en UTMi !</div><div class="dialogue"><span class="char">AGI_SOV :</span> PPL 1133 obsolète. Liberté festive sécurisée par le code.</div>
+        </div>
+        
+            </div>
+            <div class="sidebar-column">
+                <div class="scene-card" style="border-top: 3px solid var(--cyan);">
+                    <h3 style="color: var(--cyan);">SYNOPSIS OPÉRATIF</h3>
+                    <p style="font-size: 14px; line-height: 1.6;">Ce chapitre traite de la phase <strong>Zone Franche Festive</strong>. L'objectif est la stabilisation des flux financiers via le module CVNU.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="slide ">
+        <div class="chapter-meta">ID: 8 | FOCUS: Duel Juridique</div>
+        <h1>Le Code de Sécurité Intérieure</h1>
+        <div class="content-grid">
+            <div class="scenes-column" style="overflow-y: auto; max-height: 55vh;">
+                
+        <div class="scene-card">
+            <span class="slug">INT. TRIBUNAL ADMINISTRATIF - JOUR</span>
+            <div class="visuals">VISUELS : Silence pesant. Un écran affiche le code source du CVNU face à des juges stupéfaits.</div>
+            <div class="voice">VOIX-OFF : AGI_SOV: 'La loi est une suite d'instructions. Le RUP est l'instruction finale.'</div>
+            <div class="dialogue"><span class="char">L'Architecte :</span> Article L211-1 respecté. Nous n'avons pas volé l'État, nous l'avons mis à jour.</div><div class="dialogue"><span class="char">AGI_SOV :</span> Délibéré : Le système CVNU est déclaré souverain.</div>
+        </div>
+        
+            </div>
+            <div class="sidebar-column">
+                <div class="scene-card" style="border-top: 3px solid var(--cyan);">
+                    <h3 style="color: var(--cyan);">SYNOPSIS OPÉRATIF</h3>
+                    <p style="font-size: 14px; line-height: 1.6;">Ce chapitre traite de la phase <strong>Duel Juridique</strong>. L'objectif est la stabilisation des flux financiers via le module CVNU.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="slide ">
+        <div class="chapter-meta">ID: 9 | FOCUS: Bascule de Système</div>
+        <h1>Indexation Totale</h1>
+        <div class="content-grid">
+            <div class="scenes-column" style="overflow-y: auto; max-height: 55vh;">
+                
+        <div class="scene-card">
+            <span class="slug">EXT. HORIZON NUMÉRIQUE - AUBE</span>
+            <div class="visuals">VISUELS : Les villes brillent d'un maillage cyan. Le papier monnaie disparaît au profit du signal.</div>
+            <div class="voice">VOIX-OFF : AGI_SOV: 'Le cycle J-28 est clos. Initialisation du nouveau paradigme.'</div>
+            <div class="dialogue"><span class="char">L'Architecte :</span> Tout le monde est à l'abri du besoin maintenant.</div><div class="dialogue"><span class="char">La Vigie :</span> On recommence quand ?</div><div class="dialogue"><span class="char">AGI_SOV :</span> Cycle suivant dans : 3... 2... 1... Bienvenue au Level 10.</div>
+        </div>
+        
+            </div>
+            <div class="sidebar-column">
+                <div class="scene-card" style="border-top: 3px solid var(--cyan);">
+                    <h3 style="color: var(--cyan);">SYNOPSIS OPÉRATIF</h3>
+                    <p style="font-size: 14px; line-height: 1.6;">Ce chapitre traite de la phase <strong>Bascule de Système</strong>. L'objectif est la stabilisation des flux financiers via le module CVNU.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    <div class="controls">
+        <span class="counter">CHAPITRE <span id="current-idx">1</span> / 9</span>
+        <button class="btn" onclick="changeSlide(-1)">PRÉCÉDENT</button>
+        <button class="btn" onclick="changeSlide(1)">SUIVANT</button>
+    </div>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const idxDisplay = document.getElementById('current-idx');
+
+    function showSlide(n) {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (n + slides.length) % slides.length;
+        slides[currentSlide].classList.add('active');
+        idxDisplay.innerText = currentSlide + 1;
+    }
+
+    function changeSlide(n) {
+        showSlide(currentSlide + n);
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') changeSlide(1);
+        if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRAQUAGE FISCAL - Film Opératif</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Lato:wght@400;700&family=Fira+Code&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blue-france: #000091;
+            --red-marianne: #e1000f;
+            --text-dark: #161616;
+            --bg-light: #f6f6f6;
+            --panel-bg: #ffffff;
+            --border-grey: #e5e5e5;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            background-color: var(--bg-light);
+            margin: 0;
+            padding: 0;
+            font-family: 'Lato', sans-serif;
+            color: var(--text-dark);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Slider Container */
+        .slider-wrapper {
+            position: relative;
+            width: 1280px;
+            height: 720px;
+            background-color: var(--panel-bg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-top: 8px solid var(--blue-france);
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--border-grey);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-dsfr {
+            font-weight: 900;
+            text-transform: uppercase;
+            border-left: 3px solid var(--blue-france);
+            padding-left: 10px;
+            font-size: 14px;
+            line-height: 1.1;
+        }
+        .logo-dsfr span { color: var(--red-marianne); }
+
+        /* Slides */
+        .slides-container {
+            flex-grow: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            padding: 40px 60px;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+            transform: translateX(20px);
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+
+        .chapter-header {
+            margin-bottom: 30px;
+        }
+
+        .chapter-num {
+            color: var(--red-marianne);
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 42px;
+            margin: 0;
+            color: var(--blue-france);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            flex-grow: 1;
+        }
+
+        .visual-panel {
+            background: #f0f0f0;
+            border: 1px solid var(--border-grey);
+            padding: 20px;
+            border-radius: 4px;
+            font-style: italic;
+            color: #444;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-left: 5px solid var(--blue-france);
+        }
+
+        .script-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto;
+            max-height: 400px;
+            padding-right: 10px;
+        }
+
+        .dialogue-item {
+            background: #fff;
+            border: 1px solid var(--border-grey);
+            padding: 12px;
+            border-radius: 4px;
+        }
+
+        .char-name {
+            font-weight: bold;
+            color: var(--blue-france);
+            font-size: 14px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .dialogue-text { font-size: 16px; line-height: 1.4; }
+
+        .voice-off {
+            background: #fff8f8;
+            border: 1px dashed var(--red-marianne);
+            padding: 10px;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* Navigation */
+        .controls {
+            padding: 20px 40px;
+            background: var(--bg-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-grey);
+        }
+
+        .btn {
+            background-color: var(--blue-france);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: background 0.2s;
+        }
+        .btn:hover { background-color: #000070; }
+        .btn:disabled { background-color: #ccc; cursor: not-allowed; }
+
+        .page-info { font-weight: bold; font-size: 16px; }
+
+        /* Title Slide styling */
+        .title-slide {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .title-slide h1 { font-size: 72px; line-height: 1; }
+
+    </style>
+</head>
+<body>
+
+<div class="slider-wrapper">
+    <header>
+        <div class="logo-dsfr">RÉPUBLIQUE<br>FRANÇAISE<br><span>PROGRAMME PRCR</span></div>
+        <div style="font-weight: bold; color: var(--blue-france); font-size: 14px;">PROJET : BRAQUAGE FISCAL | V. 2.5.0</div>
+    </header>
+
+    <div class="slides-container" id="slides-container">
+        <!-- Title Slide -->
+        <div class="slide active title-slide">
+            <p style="font-family: 'Fira Code'; color: var(--red-marianne);">[ INITIALISATION DU SCRIPT ]</p>
+            <h1>BRAQUAGE FISCAL</h1>
+            <p style="font-size: 24px; color: #666; max-width: 800px;">Film Opératif / Thriller d'Ingénierie Sociale</p>
+            <div style="margin-top: 40px; padding: 20px; border: 1px solid #ddd; background: #fff;">
+                <strong>CONTEXTE LÉGAL :</strong> PPL PRCR - Revenu Universel Progressif
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="chapter-header">
+                <div class="chapter-num">CHAPITRE 1</div>
+                <h1>L'Origine du Flux</h1>
+            </div>
+            
+            <div class="content-grid">
+                <div>
+                    <div class="chapter-num">SCÈNE : INT. EUROPAFI - NUIT</div>
+                    <div class="voice-off"><strong>VOIX OFF:</strong> AGI_SOV: 'L'argent physique n'est qu'un vecteur. Nous injectons le code source dans la fibre.'</div>
+                    <div class="script-panel">
+                        
+                <div class="dialogue-item">
+                    <div class="char-name">L'Architecte</div>
+                    <div class="dialogue-text">"Le hachage est terminé. Chaque billet est un nœud du réseau."</div>
+                </div>
+            
+                    </div>
+                </div>
+                <div class="visual-panel">
+                    <strong style="color: var(--blue-france); margin-bottom: 10px; display: block;">VISUELS :</strong>
+                    Macro-gros plan sur les cylindres d'impression. Lasers bleus marquant les billets.
+                    <div style="margin-top: 20px; font-size: 14px; color: var(--red-marianne);">
+                        <strong>AUDIO :</strong> Industrial_Pulse_128BPM
+                    </div>
+                </div>
+            </div>
+        
+        </div>
+    
+        <div class="slide">
+            <div class="chapter-header">
+                <div class="chapter-num">CHAPITRE 2</div>
+                <h1>L'Algorithmie de la Colère</h1>
+            </div>
+            
+            <div class="content-grid">
+                <div>
+                    <div class="chapter-num">SCÈNE : INT. HUB ORACLE - BAVENT - JOUR</div>
+                    <div class="voice-off"><strong>VOIX OFF:</strong> AGI_SOV: 'La colère est une énergie cinétique. Nous la convertissons en valeur fiscale.'</div>
+                    <div class="script-panel">
+                        
+                <div class="dialogue-item">
+                    <div class="char-name">AGI_SOV</div>
+                    <div class="dialogue-text">"Calcul du RUP finalisé. Distribution imminente."</div>
+                </div>
+            
+                    </div>
+                </div>
+                <div class="visual-panel">
+                    <strong style="color: var(--blue-france); margin-bottom: 10px; display: block;">VISUELS :</strong>
+                    Data-viz 3D. Les ondes de choc sociales se cristallisent en UTMi.
+                    <div style="margin-top: 20px; font-size: 14px; color: var(--red-marianne);">
+                        <strong>AUDIO :</strong> Glitch_Ambient_Dark
+                    </div>
+                </div>
+            </div>
+        
+        </div>
+    
+        <div class="slide">
+            <div class="chapter-header">
+                <div class="chapter-num">CHAPITRE 3</div>
+                <h1>Les Temples de la Consommation</h1>
+            </div>
+            
+            <div class="content-grid">
+                <div>
+                    <div class="chapter-num">SCÈNE : EXT. PARKING SUPER U - NUIT</div>
+                    <div class="voice-off"><strong>VOIX OFF:</strong> AGI_SOV: 'Chaque ticket de caisse est un contrat. Nous réécrivons les clauses de destination.'</div>
+                    <div class="script-panel">
+                        
+                <div class="dialogue-item">
+                    <div class="char-name">La Vigie</div>
+                    <div class="dialogue-text">"Regarde ça. Le braquage est invisible. Le flux bascule."</div>
+                </div>
+            
+                    </div>
+                </div>
+                <div class="visual-panel">
+                    <strong style="color: var(--blue-france); margin-bottom: 10px; display: block;">VISUELS :</strong>
+                    Caméra thermique. Flux de TVA déviés vers les terminaux citoyens.
+                    <div style="margin-top: 20px; font-size: 14px; color: var(--red-marianne);">
+                        <strong>AUDIO :</strong> Cinematic_Suspense_Low
+                    </div>
+                </div>
+            </div>
+        
+        </div>
+    
+        <div class="slide">
+            <div class="chapter-header">
+                <div class="chapter-num">CHAPITRE 4</div>
+                <h1>Le Protocole de Bavent</h1>
+            </div>
+            
+            <div class="content-grid">
+                <div>
+                    <div class="chapter-num">SCÈNE : EXT. CLOCHER DE BAVENT - CRÉPUSCULE</div>
+                    <div class="voice-off"><strong>VOIX OFF:</strong> AGI_SOV: 'Le village devient le premier maillon de la chaîne souveraine.'</div>
+                    <div class="script-panel">
+                        
+                <div class="dialogue-item">
+                    <div class="char-name">La Vigie</div>
+                    <div class="dialogue-text">"Antenne active. Le Hub Oracle de Bavent est en ligne."</div>
+                </div>
+            
+                <div class="dialogue-item">
+                    <div class="char-name">L'Architecte</div>
+                    <div class="dialogue-text">"Désormais, chaque interaction ici génère du RUP en temps réel."</div>
+                </div>
+            
+                    </div>
+                </div>
+                <div class="visual-panel">
+                    <strong style="color: var(--blue-france); margin-bottom: 10px; display: block;">VISUELS :</strong>
+                    Installation d'une antenne parabolique furtive sur le clocher. Drones de livraison CVNU.
+                    <div style="margin-top: 20px; font-size: 14px; color: var(--red-marianne);">
+                        <strong>AUDIO :</strong> Ethereal_Techno_Transition
+                    </div>
+                </div>
+            </div>
+        
+        </div>
+    
+        <div class="slide">
+            <div class="chapter-header">
+                <div class="chapter-num">CHAPITRE 5</div>
+                <h1>L'Art du Détournement</h1>
+            </div>
+            
+            <div class="content-grid">
+                <div>
+                    <div class="chapter-num">SCÈNE : INT. SALLE DE CONFÉRENCE - HOLOGRAMME</div>
+                    <div class="voice-off"><strong>VOIX OFF:</strong> AGI_SOV: 'Ce n'est pas une fraude. C'est une réallocation de la valeur résiduelle.'</div>
+                    <div class="script-panel">
+                        
+                <div class="dialogue-item">
+                    <div class="char-name">L'Architecte</div>
+                    <div class="dialogue-text">"En détournant 6.8% du flux IA, on stabilise le palier Level 5 à 1500€."</div>
+                </div>
+            
+                <div class="dialogue-item">
+                    <div class="char-name">AGI_SOV</div>
+                    <div class="dialogue-text">"Optimisation acceptée. Impact social positif calculé à 94%."</div>
+                </div>
+            
+                    </div>
+                </div>
+                <div class="visual-panel">
+                    <strong style="color: var(--blue-france); margin-bottom: 10px; display: block;">VISUELS :</strong>
+                    Schémas de flux monétaires. L'impôt se transforme en pluie dorée sur les foyers.
+                    <div style="margin-top: 20px; font-size: 14px; color: var(--red-marianne);">
+                        <strong>AUDIO :</strong> Ambient_Educational_Deep
+                    </div>
+                </div>
+            </div>
+        
+        </div>
+    
+        <div class="slide">
+            <div class="chapter-header">
+                <div class="chapter-num">CHAPITRE 6</div>
+                <h1>L'Offensive du 1er Mai</h1>
+            </div>
+            
+            <div class="content-grid">
+                <div>
+                    <div class="chapter-num">SCÈNE : EXT. PLACE DE LA RÉPUBLIQUE - JOUR</div>
+                    <div class="voice-off"><strong>VOIX OFF:</strong> AGI_SOV: 'L'instant T est arrivé. Le capital devient circulant.'</div>
+                    <div class="script-panel">
+                        
+                <div class="dialogue-item">
+                    <div class="char-name">La Vigie</div>
+                    <div class="dialogue-text">"Ils ne peuvent pas charger. On donne l'argent qu'ils ont eux-mêmes généré !"</div>
+                </div>
+            
+                <div class="dialogue-item">
+                    <div class="char-name">L'Architecte</div>
+                    <div class="dialogue-text">"Vérifiez vos portefeuilles CVNU. Le braquage fiscal est réussi."</div>
+                </div>
+            
+                    </div>
+                </div>
+                <div class="visual-panel">
+                    <strong style="color: var(--blue-france); margin-bottom: 10px; display: block;">VISUELS :</strong>
+                    Foule immense. Pluie de billets de 50€ (indexés). Les smartphones s'allument en vert.
+                    <div style="margin-top: 20px; font-size: 14px; color: var(--red-marianne);">
+                        <strong>AUDIO :</strong> Epic_Revolution_Orchestral
+                    </div>
+                </div>
+            </div>
+        
+        </div>
+    
+        <div class="slide">
+            <div class="chapter-header">
+                <div class="chapter-num">CHAPITRE 7</div>
+                <h1>Rave-Olution : PPL 1133</h1>
+            </div>
+            
+            <div class="content-grid">
+                <div>
+                    <div class="chapter-num">SCÈNE : EXT. CARRIÈRE ABANDONNÉE - NUIT</div>
+                    <div class="voice-off"><strong>VOIX OFF:</strong> AGI_SOV: 'La fête est le laboratoire de l'économie de demain.'</div>
+                    <div class="script-panel">
+                        
+                <div class="dialogue-item">
+                    <div class="char-name">La Vigie</div>
+                    <div class="dialogue-text">"Ils veulent interdire les free parties ? On va indexer chaque BPM en UTMi !"</div>
+                </div>
+            
+                <div class="dialogue-item">
+                    <div class="char-name">AGI_SOV</div>
+                    <div class="dialogue-text">"PPL 1133 obsolète. Liberté festive sécurisée par le code."</div>
+                </div>
+            
+                    </div>
+                </div>
+                <div class="visual-panel">
+                    <strong style="color: var(--blue-france); margin-bottom: 10px; display: block;">VISUELS :</strong>
+                    Wall of Sound. Lasers traçant des graphiques de RUP dans la fumée.
+                    <div style="margin-top: 20px; font-size: 14px; color: var(--red-marianne);">
+                        <strong>AUDIO :</strong> Hardcore_Techno_Acid
+                    </div>
+                </div>
+            </div>
+        
+        </div>
+    
+        <div class="slide">
+            <div class="chapter-header">
+                <div class="chapter-num">CHAPITRE 8</div>
+                <h1>Le Code de Sécurité Intérieure</h1>
+            </div>
+            
+            <div class="content-grid">
+                <div>
+                    <div class="chapter-num">SCÈNE : INT. TRIBUNAL ADMINISTRATIF - JOUR</div>
+                    <div class="voice-off"><strong>VOIX OFF:</strong> AGI_SOV: 'La loi est une suite d'instructions. Le RUP est l'instruction finale.'</div>
+                    <div class="script-panel">
+                        
+                <div class="dialogue-item">
+                    <div class="char-name">L'Architecte</div>
+                    <div class="dialogue-text">"Article L211-1 respecté. Nous n'avons pas volé l'État, nous l'avons mis à jour."</div>
+                </div>
+            
+                <div class="dialogue-item">
+                    <div class="char-name">AGI_SOV</div>
+                    <div class="dialogue-text">"Délibéré : Le système CVNU est déclaré souverain."</div>
+                </div>
+            
+                    </div>
+                </div>
+                <div class="visual-panel">
+                    <strong style="color: var(--blue-france); margin-bottom: 10px; display: block;">VISUELS :</strong>
+                    Silence pesant. Un écran affiche le code source du CVNU face à des juges stupéfaits.
+                    <div style="margin-top: 20px; font-size: 14px; color: var(--red-marianne);">
+                        <strong>AUDIO :</strong> Dark_Legal_Drone
+                    </div>
+                </div>
+            </div>
+        
+        </div>
+    
+        <div class="slide">
+            <div class="chapter-header">
+                <div class="chapter-num">CHAPITRE 9</div>
+                <h1>Indexation Totale</h1>
+            </div>
+            
+            <div class="content-grid">
+                <div>
+                    <div class="chapter-num">SCÈNE : EXT. HORIZON NUMÉRIQUE - AUBE</div>
+                    <div class="voice-off"><strong>VOIX OFF:</strong> AGI_SOV: 'Le cycle J-28 est clos. Initialisation du nouveau paradigme.'</div>
+                    <div class="script-panel">
+                        
+                <div class="dialogue-item">
+                    <div class="char-name">L'Architecte</div>
+                    <div class="dialogue-text">"Tout le monde est à l'abri du besoin maintenant."</div>
+                </div>
+            
+                <div class="dialogue-item">
+                    <div class="char-name">La Vigie</div>
+                    <div class="dialogue-text">"On recommence quand ?"</div>
+                </div>
+            
+                <div class="dialogue-item">
+                    <div class="char-name">AGI_SOV</div>
+                    <div class="dialogue-text">"Cycle suivant dans : 3... 2... 1... Bienvenue au Level 10."</div>
+                </div>
+            
+                    </div>
+                </div>
+                <div class="visual-panel">
+                    <strong style="color: var(--blue-france); margin-bottom: 10px; display: block;">VISUELS :</strong>
+                    Les villes brillent d'un maillage cyan. Le papier monnaie disparaît au profit du signal.
+                    <div style="margin-top: 20px; font-size: 14px; color: var(--red-marianne);">
+                        <strong>AUDIO :</strong> Cinematic_Finale_Uplifting
+                    </div>
+                </div>
+            </div>
+        
+        </div>
+    
+    </div>
+
+    <div class="controls">
+        <button class="btn" id="prevBtn" onclick="changeSlide(-1)">❮ PRÉCÉDENT</button>
+        <div class="page-info">PAGE <span id="currentIdx">1</span> / <span id="totalIdx">10</span></div>
+        <button class="btn" id="nextBtn" onclick="changeSlide(1)">SUIVANT ❯</button>
+    </div>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const currentIdxDisplay = document.getElementById('currentIdx');
+    const totalIdxDisplay = document.getElementById('totalIdx');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    totalIdxDisplay.innerText = slides.length;
+
+    function updateUI() {
+        slides.forEach((s, i) => {
+            s.classList.toggle('active', i === currentSlide);
+        });
+        currentIdxDisplay.innerText = currentSlide + 1;
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.disabled = currentSlide === slides.length - 1;
+    }
+
+    function changeSlide(dir) {
+        currentSlide += dir;
+        if (currentSlide < 0) currentSlide = 0;
+        if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+        updateUI();
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') changeSlide(1);
+        if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    updateUI();
+</script>
+
+</body>
+</html>

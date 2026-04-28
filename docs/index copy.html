@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr" data-fr-scheme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CVNU - BRAQUAGE FISCAL - Console d'Administration</title>
+    <style>
+        :root {
+            --blue-france: #000091;
+            --red-marianne: #e1000f;
+            --grey-light: #f6f6f6;
+            --grey-dark: #3a3a3a;
+        }
+        body {
+            font-family: 'Marianne', Arial, sans-serif;
+            background-color: var(--grey-light);
+            margin: 0;
+            color: var(--grey-dark);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        header {
+            background: white;
+            border-bottom: 2px solid var(--blue-france);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo-pref {
+            font-weight: bold;
+            border-left: 3px solid var(--blue-france);
+            padding-left: 10px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+        .logo-pref span { color: var(--red-marianne); }
+        
+        main {
+            flex: 1;
+            padding: 2rem;
+            display: flex;
+            gap: 2rem;
+        }
+        .monitor-screen {
+            flex: 2;
+            background: black;
+            border: 4px solid #ddd;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .visual-desc {
+            color: cyan;
+            font-family: monospace;
+            padding: 20px;
+            text-align: center;
+            text-shadow: 0 0 5px cyan;
+        }
+        .sidebar {
+            flex: 1;
+            background: white;
+            padding: 1.5rem;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .stats-box {
+            background: var(--grey-light);
+            padding: 10px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--blue-france);
+        }
+        .stats-box h4 { margin: 0; font-size: 0.8rem; color: #666; }
+        .stats-box p { margin: 5px 0 0; font-weight: bold; font-size: 1.1rem; }
+        
+        .voice-off-box {
+            margin-top: 2rem;
+            font-style: italic;
+            color: var(--blue-france);
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+        }
+
+        .controls {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-top: 1px solid #ddd;
+        }
+        input[type=range] {
+            width: 100%;
+            cursor: pointer;
+        }
+        .stepper {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.75rem;
+            color: #888;
+        }
+        .active-chapter {
+            color: var(--blue-france);
+            font-weight: bold;
+        }
+        
+        .btn-sync {
+            background: var(--blue-france);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-sync:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-pref">
+        RÉPUBLIQUE<br>FRANÇAISE<br><span>PROGRAMME PRCR</span>
+    </div>
+    <div>
+        <strong>JURIDICTION : BAVENT</strong> | <span id="clock">00:00:00</span>
+    </div>
+</header>
+
+<main>
+    <div class="monitor-screen" id="screen">
+        <div class="visual-desc" id="visual_content">INIT_SYSTEM_CORE...</div>
+    </div>
+
+    <div class="sidebar">
+        <h3>DÉCRET : BRAQUAGE FISCAL</h3>
+        <div class="stats-box">
+            <h4>INDEXATION RUP</h4>
+            <p id="rup_val">2100.00 €</p>
+        </div>
+        <div class="stats-box">
+            <h4>UNITÉS UTMI MINÉES</h4>
+            <p id="utmi_val">14 280</p>
+        </div>
+        
+        <div id="chapter_info">
+            <h4 id="chap_title">Chapitre I : L'Origine du Flux</h4>
+            <p id="scene_slug" style="font-size: 0.85rem; color: #666;"></p>
+        </div>
+
+        <div class="voice-off-box" id="voice_text">
+            AGI_SOV : "Système prêt pour le cycle J-28."
+        </div>
+        
+        <button class="btn-sync" onclick="syncSystem()">/sync_credits</button>
+    </div>
+</main>
+
+<div class="controls">
+    <label for="chapter_slider">NAVIGATION TEMPORELLE (SLIDER)</label>
+    <input type="range" id="chapter_slider" min="0" max="8" value="0" step="1">
+    <div class="stepper">
+        <span>CH 1</span><span>CH 2</span><span>CH 3</span><span>CH 4</span><span>CH 5</span><span>CH 6</span><span>CH 7</span><span>CH 8</span><span>CH 9</span>
+    </div>
+</div>
+
+<script>
+    const scriptData = {"metadata": {"title": "BRAQUAGE FISCAL", "format": "Film Op\u00e9ratif", "system_prompt_agi": "Tu es l'AGI Souveraine du CVNU. Ton timbre est neutre, autoritaire et analytique."}, "chapters": [{"id": 1, "title": "L'Origine du Flux", "scenes": [{"slug": "INT. EUROPAFI - NUIT", "visuals": "Macro-gros plan sur les cylindres d'impression. Lasers bleus.", "voice_off": "AGI_SOV: 'L'argent physique n'est qu'un vecteur. Nous injectons le code source.'", "music": "Industrial_Pulse_128BPM"}]}, {"id": 2, "title": "L'Algorithmie de la Col\u00e8re", "scenes": [{"slug": "INT. HUB ORACLE - BAVENT", "visuals": "Data-viz 3D. Ondes de choc sociales.", "voice_off": "AGI_SOV: 'La col\u00e8re est une \u00e9nergie cin\u00e9tique fiscale.'", "music": "Glitch_Ambient_Dark"}]}, {"id": 3, "title": "Les Temples de la Consommation", "scenes": [{"slug": "EXT. PARKING SUPER U", "visuals": "Cam\u00e9ra thermique. Flux de TVA d\u00e9vi\u00e9s.", "voice_off": "AGI_SOV: 'Nous r\u00e9\u00e9crivons les clauses de destination.'", "music": "Cinematic_Suspense_Low"}]}, {"id": 4, "title": "Le Protocole de Bavent", "scenes": [{"slug": "EXT. CLOCHER DE BAVENT", "visuals": "Installation antenne parabolique furtive.", "voice_off": "AGI_SOV: 'Le village devient le premier maillon.'", "music": "Ethereal_Techno"}]}, {"id": 5, "title": "L'Art du D\u00e9tournement", "scenes": [{"slug": "INT. SALLE DE CONF\u00c9RENCE", "visuals": "L'imp\u00f4t se transforme en pluie dor\u00e9e.", "voice_off": "AGI_SOV: 'Ce n'est pas une fraude. C'est une r\u00e9allocation.'", "music": "Ambient_Deep"}]}, {"id": 6, "title": "L'Offensive du 1er Mai", "scenes": [{"slug": "EXT. PLACE DE LA R\u00c9PUBLIQUE", "visuals": "Pluie de billets de 50\u20ac. Smartphones verts.", "voice_off": "AGI_SOV: 'Le capital devient circulant.'", "music": "Epic_Orchestral"}]}, {"id": 7, "title": "Rave-Olution : PPL 1133", "scenes": [{"slug": "EXT. CARRI\u00c8RE - NUIT", "visuals": "Wall of Sound. Lasers tra\u00e7ant des graphiques.", "voice_off": "AGI_SOV: 'La f\u00eate est le laboratoire de demain.'", "music": "Hardcore_Techno"}]}, {"id": 8, "title": "Le Code de S\u00e9curit\u00e9 Int\u00e9rieure", "scenes": [{"slug": "INT. TRIBUNAL - JOUR", "visuals": "\u00c9cran affiche le code source du CVNU.", "voice_off": "AGI_SOV: 'La loi est une suite d'instructions.'", "music": "Dark_Legal_Drone"}]}, {"id": 9, "title": "Indexation Totale", "scenes": [{"slug": "EXT. HORIZON - AUBE", "visuals": "Maillage cyan. Papier monnaie dispara\u00eet.", "voice_off": "AGI_SOV: 'Le cycle J-28 est clos. Bienvenue au Level 10.'", "music": "Cinematic_Finale"}]}]};
+    
+    const slider = document.getElementById('chapter_slider');
+    const screen = document.getElementById('visual_content');
+    const voice = document.getElementById('voice_text');
+    const title = document.getElementById('chap_title');
+    const slug = document.getElementById('scene_slug');
+
+    function updateScene(index) {
+        const chapter = scriptData.chapters[index];
+        const scene = chapter.scenes[0];
+
+        title.innerText = `Chapitre ${chapter.id} : ${chapter.title}`;
+        slug.innerText = scene.slug;
+        screen.innerText = `[SCÈNE_VISUELLE] : ${scene.visuals}`;
+        
+        // Typing effect simulation
+        voice.innerHTML = `<strong>AGI_SOV</strong> : "${scene.voice_off.replace('AGI_SOV: ', '')}"`;
+        
+        // Dynamic stats update
+        document.getElementById('utmi_val').innerText = (14280 + (index * 450)).toLocaleString();
+    }
+
+    slider.addEventListener('input', (e) => {
+        updateScene(e.target.value);
+    });
+
+    function syncSystem() {
+        alert("DÉCRET : Synchronisation des crédits UTMi vers le RIB haché confirmée.");
+    }
+
+    // Clock
+    setInterval(() => {
+        document.getElementById('clock').innerText = new Date().toLocaleTimeString();
+    }, 1000);
+
+    // Init
+    updateScene(0);
+</script>
+
+</body>
+</html>
