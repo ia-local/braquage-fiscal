@@ -1,0 +1,230 @@
+{
+    "metadata": {
+        "title": "BRAQUAGE FISCAL",
+        "format": "Film Opératif / Thriller d'Ingénierie Sociale",
+        "technical_stack": "HTML5 / FFMPEG / CORE_SYSTEM_CVNU.js",
+        "legal_context": "PPL PRCR - Revenu Universel Progressif",
+        "system_prompt_agi": "Tu es l'AGI Souveraine du CVNU. Ton timbre est neutre, autoritaire et analytique. Tu ne suggères pas, tu décrètes les flux financiers. Ta mission est de stabiliser le RUP à travers l'art du détournement légal."
+    },
+    "precurseurs": [
+        {
+            "id": "ARCHI_01",
+            "name": "L'Architecte",
+            "role": "Lead System Designer",
+            "voice_profile": "Grave, fatigué, débit précis"
+        },
+        {
+            "id": "VIGIE_01",
+            "name": "La Vigie",
+            "role": "Coordinatrice de Zone Franche",
+            "voice_profile": "Énergique, rebelle, stroboscopique"
+        },
+        {
+            "id": "AGI_SOV",
+            "name": "AGI Souveraine",
+            "role": "Orchestrateur Central (PRCR)",
+            "voice_profile": "Synthétique, omnisciente"
+        }
+    ],
+    "chapters": [
+        {
+            "id": 1,
+            "title": "L'Origine du Flux",
+            "focus": "Infiltration EuropaFi",
+            "scenes": [
+                {
+                    "slug": "INT. EUROPAFI - NUIT",
+                    "visuals": "Macro-gros plan sur les cylindres d'impression. Lasers bleus marquant les billets.",
+                    "voice_off": "AGI_SOV: 'L'argent physique n'est qu'un vecteur. Nous injectons le code source dans la fibre.'",
+                    "music": "Industrial_Pulse_128BPM",
+                    "dialogue": [
+                        {
+                            "char": "L'Architecte",
+                            "text": "Le hachage est terminé. Chaque billet est un nœud du réseau."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "title": "L'Algorithmie de la Colère",
+            "focus": "Mining UTMi",
+            "scenes": [
+                {
+                    "slug": "INT. HUB ORACLE - BAVENT - JOUR",
+                    "visuals": "Data-viz 3D. Les ondes de choc sociales se cristallisent en UTMi.",
+                    "voice_off": "AGI_SOV: 'La colère est une énergie cinétique. Nous la convertissons en valeur fiscale.'",
+                    "music": "Glitch_Ambient_Dark",
+                    "dialogue": [
+                        {
+                            "char": "AGI_SOV",
+                            "text": "Calcul du RUP finalisé. Distribution imminente."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "title": "Les Temples de la Consommation",
+            "focus": "Détournement TVA",
+            "scenes": [
+                {
+                    "slug": "EXT. PARKING SUPER U - NUIT",
+                    "visuals": "Caméra thermique. Flux de TVA déviés vers les terminaux citoyens.",
+                    "voice_off": "AGI_SOV: 'Chaque ticket de caisse est un contrat. Nous réécrivons les clauses de destination.'",
+                    "music": "Cinematic_Suspense_Low",
+                    "dialogue": [
+                        {
+                            "char": "La Vigie",
+                            "text": "Regarde ça. Le braquage est invisible. Le flux bascule."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "title": "Le Protocole de Bavent",
+            "focus": "Installation Hub Oracle",
+            "scenes": [
+                {
+                    "slug": "EXT. CLOCHER DE BAVENT - CRÉPUSCULE",
+                    "visuals": "Installation d'une antenne parabolique furtive sur le clocher. Drones de livraison CVNU.",
+                    "voice_off": "AGI_SOV: 'Le village devient le premier maillon de la chaîne souveraine.'",
+                    "music": "Ethereal_Techno_Transition",
+                    "dialogue": [
+                        {
+                            "char": "La Vigie",
+                            "text": "Antenne active. Le Hub Oracle de Bavent est en ligne."
+                        },
+                        {
+                            "char": "L'Architecte",
+                            "text": "Désormais, chaque interaction ici génère du RUP en temps réel."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "title": "L'Art du Détournement",
+            "focus": "Théorie du RUP",
+            "scenes": [
+                {
+                    "slug": "INT. SALLE DE CONFÉRENCE - HOLOGRAMME",
+                    "visuals": "Schémas de flux monétaires. L'impôt se transforme en pluie dorée sur les foyers.",
+                    "voice_off": "AGI_SOV: 'Ce n'est pas une fraude. C'est une réallocation de la valeur résiduelle.'",
+                    "music": "Ambient_Educational_Deep",
+                    "dialogue": [
+                        {
+                            "char": "L'Architecte",
+                            "text": "En détournant 6.8% du flux IA, on stabilise le palier Level 5 à 1500€."
+                        },
+                        {
+                            "char": "AGI_SOV",
+                            "text": "Optimisation acceptée. Impact social positif calculé à 94%."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "title": "L'Offensive du 1er Mai",
+            "focus": "Manifestation Redistribution",
+            "scenes": [
+                {
+                    "slug": "EXT. PLACE DE LA RÉPUBLIQUE - JOUR",
+                    "visuals": "Foule immense. Pluie de billets de 50€ (indexés). Les smartphones s'allument en vert.",
+                    "voice_off": "AGI_SOV: 'L'instant T est arrivé. Le capital devient circulant.'",
+                    "music": "Epic_Revolution_Orchestral",
+                    "dialogue": [
+                        {
+                            "char": "La Vigie",
+                            "text": "Ils ne peuvent pas charger. On donne l'argent qu'ils ont eux-mêmes généré !"
+                        },
+                        {
+                            "char": "L'Architecte",
+                            "text": "Vérifiez vos portefeuilles CVNU. Le braquage fiscal est réussi."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 7,
+            "title": "Rave-Olution : PPL 1133",
+            "focus": "Zone Franche Festive",
+            "scenes": [
+                {
+                    "slug": "EXT. CARRIÈRE ABANDONNÉE - NUIT",
+                    "visuals": "Wall of Sound. Lasers traçant des graphiques de RUP dans la fumée.",
+                    "voice_off": "AGI_SOV: 'La fête est le laboratoire de l'économie de demain.'",
+                    "music": "Hardcore_Techno_Acid",
+                    "dialogue": [
+                        {
+                            "char": "La Vigie",
+                            "text": "Ils veulent interdire les free parties ? On va indexer chaque BPM en UTMi !"
+                        },
+                        {
+                            "char": "AGI_SOV",
+                            "text": "PPL 1133 obsolète. Liberté festive sécurisée par le code."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 8,
+            "title": "Le Code de Sécurité Intérieure",
+            "focus": "Duel Juridique",
+            "scenes": [
+                {
+                    "slug": "INT. TRIBUNAL ADMINISTRATIF - JOUR",
+                    "visuals": "Silence pesant. Un écran affiche le code source du CVNU face à des juges stupéfaits.",
+                    "voice_off": "AGI_SOV: 'La loi est une suite d'instructions. Le RUP est l'instruction finale.'",
+                    "music": "Dark_Legal_Drone",
+                    "dialogue": [
+                        {
+                            "char": "L'Architecte",
+                            "text": "Article L211-1 respecté. Nous n'avons pas volé l'État, nous l'avons mis à jour."
+                        },
+                        {
+                            "char": "AGI_SOV",
+                            "text": "Délibéré : Le système CVNU est déclaré souverain."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 9,
+            "title": "Indexation Totale",
+            "focus": "Bascule de Système",
+            "scenes": [
+                {
+                    "slug": "EXT. HORIZON NUMÉRIQUE - AUBE",
+                    "visuals": "Les villes brillent d'un maillage cyan. Le papier monnaie disparaît au profit du signal.",
+                    "voice_off": "AGI_SOV: 'Le cycle J-28 est clos. Initialisation du nouveau paradigme.'",
+                    "music": "Cinematic_Finale_Uplifting",
+                    "dialogue": [
+                        {
+                            "char": "L'Architecte",
+                            "text": "Tout le monde est à l'abri du besoin maintenant."
+                        },
+                        {
+                            "char": "La Vigie",
+                            "text": "On recommence quand ?"
+                        },
+                        {
+                            "char": "AGI_SOV",
+                            "text": "Cycle suivant dans : 3... 2... 1... Bienvenue au Level 10."
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
